@@ -1,1 +1,2 @@
 # Iot_NeoPixel_LED
+AIを使用せずに自分で書いてNeoPixwl_LEDを光らせた勉強中コードです。
