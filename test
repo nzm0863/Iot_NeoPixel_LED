@@ -1,0 +1,46 @@
+#include <Adafruit_NeoPixel.h>
+
+#define LED_PIN 5     // DINにつないだピン
+#define LED_COUNT 8   // LEDの個数
+uint8_t r = 0;
+uint8_t g = 0;
+uint8_t b = 0;
+uint8_t colors[LED_COUNT][3];
+int offset = 0;
+
+Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin();
+  strip.show();  // LEDを初期化（全部OFF）
+  randomSeed(analogRead(0));
+  for(int i=0;i<LED_COUNT;i++){
+    colors[i][0] = random(256);
+    colors[i][1] = random(256);
+    colors[i][2] = random(256);
+  }
+  strip.show();
+  
+}
+
+uint8_t brightness = 10;
+uint8_t brightnessPattern[LED_COUNT]={3,5,10,30,50,30,10,5};
+unsigned long lastTime = 0;
+void loop() {
+  if(millis()-lastTime>=300){
+    lastTime = millis();
+
+    strip.clear();
+    for(int i=0;i<LED_COUNT;i++){
+      int index = (i+offset)%LED_COUNT;
+      
+      uint8_t b=brightnessPattern[(LED_COUNT-1-i)%LED_COUNT];
+      strip.setPixelColor(LED_COUNT-1-i,colors[index][0]*b/255,colors[index][1]*b/255,colors[index][2]*b/255);
+      
+    }
+
+    strip.show();
+    offset = (offset + 1)%LED_COUNT;
+  }
+  
+}
